@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a6ed1">
+  <title>UI5 Web Components Template</title>
+  <style>
+    body {
+      margin: 0;
+      background: var(--sapBackgroundColor);
+      color: var(--sapTextColor);
+      font-family: "72", "72full", Arial, Helvetica, sans-serif;
+    }
+
+    .app-shell {
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.5rem 0 2rem;
+    }
+
+    .page-header {
+      display: grid;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      margin: 0;
+      color: var(--sapContent_LabelColor);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .card-content {
+      display: grid;
+      gap: 0.75rem;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <ui5-shellbar data-i18n-prop="primaryTitle:appTitle;secondaryTitle:appSubtitle">
+  </ui5-shellbar>
+
+  <main class="app-shell" data-app-root data-app-id="myapp" data-api="./sample-response.json">
+    <ui5-message-strip data-app-error design="Negative" hidden>
+    </ui5-message-strip>
+
+    <section class="page-header">
+      <ui5-title level="H1" data-bind-text="data.title"></ui5-title>
+      <p data-i18n-text="pageDescription"></p>
+    </section>
+
+    <section class="content-grid">
+      <ui5-card>
+        <ui5-card-header slot="header" data-i18n-prop="titleText:formTitle"></ui5-card-header>
+        <div class="card-content">
+          <ui5-input
+            type="Text"
+            data-bind-prop="value:data.textField"
+            data-i18n-prop="placeholder:textPlaceholder">
+          </ui5-input>
+          <ui5-button design="Emphasized" data-i18n-text="formTitle"></ui5-button>
+        </div>
+      </ui5-card>
+
+      <ui5-card>
+        <ui5-card-header slot="header" data-i18n-prop="titleText:productsTitle"></ui5-card-header>
+        <ui5-list data-repeat="data.products">
+          <template>
+            <ui5-li data-bind-prop="text:name;additionalText:price" icon="product"></ui5-li>
+          </template>
+        </ui5-list>
+      </ui5-card>
+    </section>
+  </main>
+</body>
+</html>

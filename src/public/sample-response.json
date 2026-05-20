@@ -1,0 +1,18 @@
+{
+  "status": 200,
+  "messages": [],
+  "data": {
+    "title": "Hello World",
+    "textField": "Initial text from API",
+    "products": [
+      {
+        "name": "Laptop",
+        "price": 1200
+      },
+      {
+        "name": "Mouse",
+        "price": 25
+      }
+    ]
+  }
+}

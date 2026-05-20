@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Your Organization",
+  "classifications": [
+    "UI5 Web Components",
+    "Webpack",
+    "ASP.NET Core",
+    "Frontend"
+  ],
+  "identity": "UI5.WebComponents.WebpackTemplate",
+  "name": "UI5 Web Components Webpack Template",
+  "shortName": "openui5-webpack",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "JavaScript",
+    "type": "project"
+  },
+  "symbols": {
+    "appId": {
+      "type": "parameter",
+      "datatype": "text",
+      "defaultValue": "myapp",
+      "replaces": "myapp",
+      "description": "Application identifier exposed as data-app-id."
+    },
+    "title": {
+      "type": "parameter",
+      "datatype": "text",
+      "defaultValue": "UI5 Web Components Template",
+      "replaces": "UI5 Web Components Template",
+      "description": "Application title used in HTML and i18n."
+    }
+  },
+  "sources": [
+    {
+      "source": "./",
+      "target": "./",
+      "exclude": [
+        ".template.config/**",
+        ".git/**",
+        ".vs/**",
+        ".vscode/**",
+        "node_modules/**",
+        "dist/**",
+        "nupkg/**",
+        "test-template-output/**",
+        "bin/**",
+        "obj/**",
+        "*.nuspec",
+        "publish.ps1",
+        ".nugetignore",
+        "package-lock.json",
+        "*.nupkg",
+        "*.snupkg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>UI5.WebComponents.WebpackTemplate</id>
+    <version>1.0.0</version>
+    <title>UI5 Web Components Webpack Template</title>
+    <authors>Hans Adrianus H</authors>
+    <owners>Hans Adrianus H</owners>
+    <license type="expression">ISC</license>
+    <projectUrl>https://github.com/your-org/openui5-webpack-template</projectUrl>
+    <description>Production-ready dotnet new template for UI5 Web Components applications using Webpack 5, declarative HTML bindings, i18n, and ASP.NET Core friendly development and deployment.</description>
+    <summary>UI5 Web Components Webpack project template for full-stack development.</summary>
+    <releaseNotes>Converted to UI5 Web Components with HTML-like custom elements, centralized component registration, dynamic API path binding, i18n, Webpack production build, and ASP.NET Core deployment support.</releaseNotes>
+    <copyright>Copyright 2026</copyright>
+    <tags>ui5 webcomponents webpack template dotnet-new aspnetcore frontend i18n</tags>
+    <language>en-US</language>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <packageTypes>
+      <packageType name="Template" />
+    </packageTypes>
+  </metadata>
+  <files>
+    <file src=".template.config\**\*" target="content\.template.config" />
+    <file src="src\**\*" target="content\src" />
+    <file src=".gitignore" target="content" />
+    <file src=".nugetignore" target="content" />
+    <file src="package.json" target="content" />
+    <file src="webpack.config.js" target="content" />
+    <file src="webpack.config.mvc.js" target="content" />
+    <file src="README.md" target="content" />
+  </files>
+</package>
