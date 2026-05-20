@@ -2,12 +2,12 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>UI5.WebComponents.WebpackTemplate</id>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <title>UI5 Web Components Webpack Template</title>
     <authors>Hans Adrianus H</authors>
-    <owners>Hans Adrianus H</owners>
+    <owners>hansadrianus</owners>
     <license type="expression">ISC</license>
-    <projectUrl>https://github.com/your-org/openui5-webpack-template</projectUrl>
+    <projectUrl>https://github.com/hansadrianus/openui5-webpack-template</projectUrl>
     <description>Production-ready dotnet new template for UI5 Web Components applications using Webpack 5, declarative HTML bindings, i18n, and ASP.NET Core friendly development and deployment.</description>
     <summary>UI5 Web Components Webpack project template for full-stack development.</summary>
     <releaseNotes>Converted to UI5 Web Components with HTML-like custom elements, centralized component registration, dynamic API path binding, i18n, Webpack production build, and ASP.NET Core deployment support.</releaseNotes>
