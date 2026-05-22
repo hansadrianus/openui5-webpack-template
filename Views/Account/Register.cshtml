@@ -1,0 +1,227 @@
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-container">
+    <ui5-card class="auth-card">
+        <div class="auth-header">
+            <ui5-title level="H2">Create Account</ui5-title>
+            <p>Sign up to get started</p>
+        </div>
+
+        <form method="post" action="./Register" class="auth-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <ui5-label for="firstName">First Name</ui5-label>
+                    <ui5-input 
+                        id="firstName"
+                        name="FirstName" 
+                        placeholder="John"
+                        required>
+                    </ui5-input>
+                </div>
+
+                <div class="form-group">
+                    <ui5-label for="lastName">Last Name</ui5-label>
+                    <ui5-input 
+                        id="lastName"
+                        name="LastName" 
+                        placeholder="Doe"
+                        required>
+                    </ui5-input>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <ui5-label for="email">Email Address</ui5-label>
+                <ui5-input 
+                    id="email"
+                    name="Email" 
+                    type="Email"
+                    placeholder="john@example.com"
+                    required>
+                </ui5-input>
+                <span class="error-message" asp-validation-for="Email"></span>
+            </div>
+
+            <div class="form-group">
+                <ui5-label for="password">Password</ui5-label>
+                <ui5-input 
+                    id="password"
+                    name="Password" 
+                    type="Password"
+                    placeholder="At least 6 characters"
+                    required>
+                </ui5-input>
+                <span class="error-message" asp-validation-for="Password"></span>
+            </div>
+
+            <div class="form-group">
+                <ui5-label for="confirmPassword">Confirm Password</ui5-label>
+                <ui5-input 
+                    id="confirmPassword"
+                    name="ConfirmPassword" 
+                    type="Password"
+                    placeholder="Confirm your password"
+                    required>
+                </ui5-input>
+                <span class="error-message" asp-validation-for="ConfirmPassword"></span>
+            </div>
+
+            @if (ViewBag.RegistrationError != null)
+            {
+                <div class="error-box">
+                    <ui5-messagebox type="Error" title-text="Registration Failed">
+                        @ViewBag.RegistrationError
+                    </ui5-messagebox>
+                </div>
+            }
+
+            <div class="form-actions">
+                <ui5-button 
+                    design="Emphasized"
+                    type="submit"
+                    onclick="validateForm(event)">
+                    Create Account
+                </ui5-button>
+            </div>
+
+            <div class="form-links">
+                <p>Already have an account? 
+                    <a href="./Login" class="link">Sign in instead</a>
+                </p>
+            </div>
+        </form>
+    </ui5-card>
+</div>
+
+<style>
+    .auth-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 1rem;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 450px;
+        padding: 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        border-radius: 8px;
+    }
+
+    .auth-header {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .auth-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    ui5-input {
+        width: 100%;
+    }
+
+    ui5-label {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .error-message {
+        color: #d32f2f;
+        font-size: 0.875rem;
+    }
+
+    .error-box {
+        padding: 1rem;
+        background: #ffebee;
+        border-left: 4px solid #d32f2f;
+        border-radius: 4px;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    ui5-button {
+        width: 100%;
+    }
+
+    .form-links {
+        text-align: center;
+        margin-top: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .form-links a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    @media (max-width: 480px) {
+        .auth-card {
+            padding: 1.5rem;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        ui5-input {
+            font-size: 16px; /* Prevent zoom on mobile */
+        }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        function validateForm(event) {
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (!firstName || !lastName || !email || !password || !confirmPassword) {
+                showToast('Please fill in all fields', 'Warning');
+                event.preventDefault();
+                return false;
+            }
+
+            if (password.length < 6) {
+                showToast('Password must be at least 6 characters', 'Warning');
+                event.preventDefault();
+                return false;
+            }
+
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match', 'Warning');
+                event.preventDefault();
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+}

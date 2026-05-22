@@ -1,0 +1,201 @@
+@using System.Collections.Generic
+@using System.Linq
+@using System.Threading.Tasks
+@using Microsoft.AspNetCore.Identity
+@using UI5WebComponentsApp.Data
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="auth-container">
+    <ui5-card class="auth-card">
+        <div class="auth-header">
+            <ui5-title level="H2">Sign In</ui5-title>
+            <p>Welcome back! Please sign in to continue.</p>
+        </div>
+
+        <form method="post" action="./Login" class="auth-form">
+            @if (ViewData["ReturnUrl"] != null)
+            {
+                <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+            }
+
+            <div class="form-group">
+                <ui5-label for="email">Email Address</ui5-label>
+                <ui5-input 
+                    id="email"
+                    name="Email" 
+                    type="Email"
+                    placeholder="Enter your email"
+                    value="@ViewBag.Email"
+                    required>
+                </ui5-input>
+                <span class="error-message" asp-validation-for="Email"></span>
+            </div>
+
+            <div class="form-group">
+                <ui5-label for="password">Password</ui5-label>
+                <ui5-input 
+                    id="password"
+                    name="Password" 
+                    type="Password"
+                    placeholder="Enter your password"
+                    required>
+                </ui5-input>
+                <span class="error-message" asp-validation-for="Password"></span>
+            </div>
+
+            <div class="form-group checkbox">
+                <ui5-checkbox 
+                    name="RememberMe"
+                    text="Remember me">
+                </ui5-checkbox>
+            </div>
+
+            @if (ViewBag.LoginError != null)
+            {
+                <ui5-messagebox 
+                    type="Error" 
+                    title-text="Login Failed">
+                    @ViewBag.LoginError
+                </ui5-messagebox>
+            }
+
+            <div class="form-actions">
+                <ui5-button 
+                    design="Emphasized"
+                    type="submit"
+                    onclick="submitForm(event)">
+                    Sign In
+                </ui5-button>
+            </div>
+
+            <div class="form-links">
+                <p>Don't have an account? 
+                    <a href="./Register" class="link">Create one</a>
+                </p>
+            </div>
+        </form>
+    </ui5-card>
+</div>
+
+<style>
+    .auth-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 1rem;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 400px;
+        padding: 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        border-radius: 8px;
+    }
+
+    .auth-header {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .auth-header ui5-title {
+        margin-bottom: 0.5rem;
+    }
+
+    .auth-header p {
+        color: #666;
+        margin: 0;
+    }
+
+    .auth-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .form-group.checkbox {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    ui5-input {
+        width: 100%;
+    }
+
+    ui5-label {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .error-message {
+        color: #d32f2f;
+        font-size: 0.875rem;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    ui5-button {
+        width: 100%;
+    }
+
+    .form-links {
+        text-align: center;
+        margin-top: 1rem;
+    }
+
+    .form-links a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .form-links a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+        .auth-card {
+            padding: 1.5rem;
+        }
+
+        .auth-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-form {
+            gap: 1rem;
+        }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        function submitForm(event) {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (!email || !password) {
+                showToast('Please fill in all fields', 'Warning');
+                event.preventDefault();
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+}

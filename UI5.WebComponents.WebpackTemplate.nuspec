@@ -2,15 +2,27 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>UI5.WebComponents.WebpackTemplate</id>
-    <version>1.0.3</version>
+    <version>1.0.4</version>
     <title>UI5 Web Components Webpack Template</title>
     <authors>Hans Adrianus H</authors>
     <owners>hansadrianus</owners>
     <license type="expression">ISC</license>
     <projectUrl>https://github.com/hansadrianus/openui5-webpack-template</projectUrl>
-    <description>Production-ready dotnet new template for UI5 Web Components applications using Webpack 5, declarative HTML bindings, i18n, and ASP.NET Core friendly development and deployment.</description>
-    <summary>UI5 Web Components Webpack project template for full-stack development.</summary>
-    <releaseNotes>v1.0.3: Added .NET MVC + Razor integration
+    <description>Production-ready dotnet new template for UI5 Web Components applications using Webpack 5, declarative HTML bindings, i18n, ASP.NET Core Identity authentication, and full-stack development with MVC.</description>
+    <summary>UI5 Web Components Webpack project template with MVC and authentication scaffolding.</summary>
+    <releaseNotes>v1.0.4: Added complete authentication scaffolding
+- ASP.NET Core Identity integration with custom user/role models
+- ApplicationDbContext with EF Core for SQLite (configurable)
+- AccountController with login, register, password change, profile management
+- UI5-styled authentication views (Login, Register, Profile with tabs)
+- Secure cookie configuration (HttpOnly, Strict SameSite, HTTPS-only)
+- Password policies (6+ chars, uppercase, lowercase, digit)
+- Account lockout (5 attempts, 5 minute lockout)
+- Default role seeding (Admin, User, Moderator)
+- Comprehensive authentication documentation in MVC_INTEGRATION.md
+- appsettings.json configuration files
+
+v1.0.3: Added .NET MVC + Razor integration
 - ASP.NET Core MVC controllers and views
 - Razor view examples with UI5 Web Components
 - Sample HomeController with API endpoints
@@ -19,7 +31,7 @@
 - Complete MVC integration documentation</releaseNotes>
     <readme>README.md</readme>
     <copyright>Copyright 2026</copyright>
-    <tags>ui5 webcomponents webpack template dotnet-new aspnetcore frontend i18n</tags>
+    <tags>ui5 webcomponents webpack template dotnet-new aspnetcore frontend i18n authentication identity</tags>
     <language>en-US</language>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <packageTypes>
@@ -31,9 +43,13 @@
     <file src="src\**\*" target="content\src" />
     <file src="Views\**\*" target="content\Views" />
     <file src="Controllers\**\*" target="content\Controllers" />
+    <file src="Data\**\*" target="content\Data" />
+    <file src="Models\**\*" target="content\Models" />
     <file src="wwwroot\**\*" target="content\wwwroot" />
     <file src=".gitignore" target="content" />
     <file src=".nugetignore" target="content" />
+    <file src="appsettings.json" target="content" />
+    <file src="appsettings.Development.json" target="content" />
     <file src="package.json" target="content" />
     <file src="webpack.config.js" target="content" />
     <file src="webpack.config.mvc.js" target="content" />

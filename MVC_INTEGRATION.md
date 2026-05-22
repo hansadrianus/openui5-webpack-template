@@ -480,8 +480,236 @@ builder.Services.AddCors(options =>
 app.UseCors("AllowLocal");
 ```
 
+## Authentication & Authorization
+
+The template includes built-in authentication using **ASP.NET Core Identity** with the following features:
+
+### Architecture
+
+- **Database-backed**: User data stored in SQLite (configurable)
+- **Role-based authorization**: Admin, User, Moderator (plus custom roles)
+- **Secure cookies**: HttpOnly, Strict SameSite, HTTPS-only
+- **Password policies**: 6+ chars, uppercase, lowercase, digit required
+- **Account lockout**: 5 failed attempts lock account for 5 minutes
+
+### Account Controller
+
+Located in `Controllers/AccountController.cs`, provides these endpoints:
+
+```csharp
+// GET/POST /Account/Login
+// GET/POST /Account/Register
+// POST /Account/Logout
+// GET /Account/Profile
+// POST /Account/UpdateProfile
+// GET/POST /Account/ChangePassword
+// GET /Account/AccessDenied
+// GET /Account/Lockout
+```
+
+### Authentication Views
+
+#### Login (`Views/Account/Login.cshtml`)
+- Email and password fields
+- Remember-me checkbox
+- Validation messages
+- Styled with UI5 components
+
+#### Register (`Views/Account/Register.cshtml`)
+- First name, last name, email
+- Password with confirmation
+- Password strength validation
+- Grid layout with responsive design
+
+#### Profile (`Views/Account/Profile.cshtml`)
+- Tabbed interface with three tabs:
+  1. **Profile Info** - View/edit first name, last name, phone number
+  2. **Security** - Change password with validation
+  3. **Account** - Account settings and management
+
+#### Error Pages
+- `AccessDenied.cshtml` - Authorization error
+- `Lockout.cshtml` - Account lockout warning
+
+### Configuration
+
+Edit `appsettings.json` to customize:
+
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Data Source=app.db"  // Change for SQL Server, etc.
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information"
+    }
+  }
+}
+```
+
+### Database Setup
+
+The application automatically creates and initializes the database on first run:
+
+```csharp
+// In Program.cs - auto-runs on startup
+var dbContext = app.Services.CreateScope().ServiceProvider.GetRequiredService<ApplicationDbContext>();
+dbContext.Database.EnsureCreated();
+
+// Seeds default roles if they don't exist
+var roleManager = app.Services.CreateScope().ServiceProvider.GetRequiredService<RoleManager<ApplicationRole>>();
+// Admin, User, Moderator roles created automatically
+```
+
+### Using Authentication in Views
+
+Protect pages with `[Authorize]` attribute:
+
+```csharp
+[Authorize]
+public IActionResult SecretPage()
+{
+    return View();
+}
+
+// Role-based access
+[Authorize(Roles = "Admin")]
+public IActionResult AdminPanel()
+{
+    return View();
+}
+```
+
+Check authentication status in Razor:
+
+```html
+@if (User.Identity?.IsAuthenticated ?? false)
+{
+    <p>Welcome, @User.Identity?.Name!</p>
+    <a href="/Account/Logout">Logout</a>
+}
+else
+{
+    <a href="/Account/Login">Login</a>
+}
+
+<!-- Check role -->
+@if (User.IsInRole("Admin"))
+{
+    <button>Admin Functions</button>
+}
+```
+
+### User Model
+
+The template provides `ApplicationUser` with these properties:
+
+```csharp
+public class ApplicationUser : IdentityUser<int>
+{
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public bool IsActive { get; set; } = true;
+}
+```
+
+### Creating Users Programmatically
+
+```csharp
+var userManager = app.Services.CreateScope().ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+
+var newUser = new ApplicationUser
+{
+    UserName = "user@example.com",
+    Email = "user@example.com",
+    FirstName = "John",
+    LastName = "Doe",
+    EmailConfirmed = true
+};
+
+var result = await userManager.CreateAsync(newUser, "SecurePassword123!");
+if (result.Succeeded)
+{
+    await userManager.AddToRoleAsync(newUser, "User");
+}
+```
+
+### Password Policy
+
+Default password requirements:
+- Minimum 6 characters
+- Requires uppercase letter
+- Requires lowercase letter
+- Requires digit
+- Non-alphanumeric character is optional
+
+Customize in `Program.cs`:
+
+```csharp
+builder.Services.Configure<IdentityOptions>(options =>
+{
+    options.Password.RequiredLength = 8;
+    options.Password.RequireDigit = true;
+    options.Password.RequireLowercase = true;
+    options.Password.RequireUppercase = true;
+    options.Password.RequireNonAlphanumeric = true;
+});
+```
+
+### Securing API Endpoints
+
+Protect API controllers:
+
+```csharp
+[ApiController]
+[Route("api/[controller]")]
+[Authorize]
+public class DataController : ControllerBase
+{
+    [HttpGet]
+    [Authorize(Roles = "Admin")]
+    public IActionResult GetAllUsers()
+    {
+        // Only admins can access
+    }
+
+    [HttpGet("{id}")]
+    public IActionResult GetUser(int id)
+    {
+        // All authenticated users can access
+    }
+}
+```
+
+### Troubleshooting Authentication
+
+**Users can't login**
+```csharp
+// Check database connection
+var context = app.Services.CreateScope().ServiceProvider.GetRequiredService<ApplicationDbContext>();
+context.Database.CanConnect(); // Should return true
+```
+
+**Password validation failing**
+```csharp
+// Check password policy
+var passwordValidator = app.Services.CreateScope().ServiceProvider.GetRequiredService<IPasswordValidator<ApplicationUser>>();
+var result = await passwordValidator.ValidateAsync(userManager, user, "password");
+// Review result.Errors
+```
+
+**Role assigns not working**
+```csharp
+// Verify roles exist
+var roles = roleManager.Roles.ToList();
+Console.WriteLine(string.Join(", ", roles.Select(r => r.Name))); // Should include Admin, User, Moderator
+```
+
 ## Resources
 
+- **ASP.NET Core Identity**: https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity
 - **ASP.NET Core**: https://learn.microsoft.com/en-us/aspnet/core/
 - **Razor Views**: https://learn.microsoft.com/en-us/aspnet/core/mvc/views/razor
 - **UI5 Web Components**: https://sap.github.io/ui5-webcomponents/
@@ -493,8 +721,9 @@ app.UseCors("AllowLocal");
 1. Edit `Views/Home/Index.cshtml` to create your UI
 2. Add endpoints in `Controllers/HomeController.cs`
 3. Style with `wwwroot/css/app.css`
-4. Test with `dotnet run`
-5. Deploy to production with `dotnet publish`
+4. Use `[Authorize]` attribute to protect endpoints
+5. Test with `dotnet run`
+6. Deploy to production with `dotnet publish`
 
 ---
 
