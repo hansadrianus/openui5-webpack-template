@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- No NuGet dependencies needed for basic MVC -->
+  </ItemGroup>
+
+  <!-- Post-build event to run Webpack -->
+  <Target Name="RunWebpack" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <Exec Command="npx webpack --config webpack.config.mvc.js --mode production" />
+  </Target>
+
+</Project>

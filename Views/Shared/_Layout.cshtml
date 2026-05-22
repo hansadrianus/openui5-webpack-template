@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - UI5 Web Components App</title>
+    
+    <!-- UI5 Web Components Styles -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ui5/webcomponents@latest/dist/css/fonts.css">
+    
+    <!-- App Styles -->
+    <link rel="stylesheet" href="~/css/app.css" />
+</head>
+<body>
+    <div id="app" data-app-id="myapp">
+        @RenderBody()
+    </div>
+
+    <!-- App Scripts -->
+    <script src="~/js/main.js"></script>
+</body>
+</html>

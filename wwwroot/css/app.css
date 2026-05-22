@@ -1,0 +1,205 @@
+/* UI5 Web Components App Styles */
+
+:root {
+    --app-primary-color: #0a6ed1;
+    --app-secondary-color: #f0f0f0;
+    --app-text-color: #333;
+    --app-border-color: #e0e0e0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--app-secondary-color);
+    color: var(--app-text-color);
+}
+
+#app {
+    min-height: 100vh;
+}
+
+/* UI5 Component Styling */
+ui5-shellbar {
+    background-color: var(--app-primary-color);
+}
+
+ui5-page {
+    background-color: #fff;
+}
+
+ui5-panel {
+    margin-bottom: 1rem;
+}
+
+ui5-form-group {
+    margin-bottom: 1rem;
+}
+
+ui5-label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    margin-top: 1rem;
+}
+
+ui5-input,
+ui5-text-area,
+ui5-select,
+ui5-combobox {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+ui5-button {
+    margin-right: 0.5rem;
+}
+
+/* Utility Classes */
+.margin-top {
+    margin-top: 2rem;
+}
+
+.margin-bottom {
+    margin-bottom: 2rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.flex {
+    display: flex;
+    gap: 1rem;
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    ui5-page {
+        padding: 1rem;
+    }
+
+    ui5-input,
+    ui5-text-area,
+    ui5-select,
+    ui5-combobox {
+        width: 100%;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Loading State */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--app-primary-color);
+    border-top: 3px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Toast Notifications */
+ui5-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+/* Tables and Lists */
+ui5-table {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+ui5-list {
+    width: 100%;
+}
+
+ui5-list-item,
+ui5-table-row {
+    padding: 0.5rem 0;
+}
+
+/* Forms */
+ui5-form {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+ui5-form-group {
+    padding: 1rem;
+    background-color: #f9f9f9;
+    border: 1px solid var(--app-border-color);
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+/* Cards/Panels */
+.card {
+    background: white;
+    border: 1px solid var(--app-border-color);
+    border-radius: 4px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid var(--app-primary-color);
+    padding-bottom: 0.5rem;
+}
+
+.card-body {
+    padding: 0.5rem 0;
+}
+
+/* Alignment Helpers */
+.text-right {
+    text-align: right;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.inline {
+    display: inline-block;
+}
+
+.block {
+    display: block;
+    width: 100%;
+}

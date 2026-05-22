@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>UI5.WebComponents.WebpackTemplate</id>
-    <version>1.0.2</version>
+    <version>1.0.3</version>
     <title>UI5 Web Components Webpack Template</title>
     <authors>Hans Adrianus H</authors>
     <owners>hansadrianus</owners>
@@ -10,7 +10,13 @@
     <projectUrl>https://github.com/hansadrianus/openui5-webpack-template</projectUrl>
     <description>Production-ready dotnet new template for UI5 Web Components applications using Webpack 5, declarative HTML bindings, i18n, and ASP.NET Core friendly development and deployment.</description>
     <summary>UI5 Web Components Webpack project template for full-stack development.</summary>
-    <releaseNotes>Converted to UI5 Web Components with HTML-like custom elements, centralized component registration, dynamic API path binding, i18n, Webpack production build, and ASP.NET Core deployment support.</releaseNotes>
+    <releaseNotes>v1.0.3: Added .NET MVC + Razor integration
+- ASP.NET Core MVC controllers and views
+- Razor view examples with UI5 Web Components
+- Sample HomeController with API endpoints
+- Styling and layout system
+- Application initialization script
+- Complete MVC integration documentation</releaseNotes>
     <readme>README.md</readme>
     <copyright>Copyright 2026</copyright>
     <tags>ui5 webcomponents webpack template dotnet-new aspnetcore frontend i18n</tags>
@@ -23,11 +29,17 @@
   <files>
     <file src=".template.config\**\*" target="content\.template.config" />
     <file src="src\**\*" target="content\src" />
+    <file src="Views\**\*" target="content\Views" />
+    <file src="Controllers\**\*" target="content\Controllers" />
+    <file src="wwwroot\**\*" target="content\wwwroot" />
     <file src=".gitignore" target="content" />
     <file src=".nugetignore" target="content" />
     <file src="package.json" target="content" />
     <file src="webpack.config.js" target="content" />
     <file src="webpack.config.mvc.js" target="content" />
+    <file src="Program.cs" target="content" />
+    <file src="UI5WebComponentsApp.csproj" target="content" />
     <file src="README.md" target="" />
+    <file src="MVC_INTEGRATION.md" target="content" />
   </files>
 </package>

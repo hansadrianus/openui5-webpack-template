@@ -1,0 +1,123 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<ui5-shellbar primary-title="UI5 Web Components .NET MVC">
+    <ui5-avatar slot="profile" initials="JS"></ui5-avatar>
+</ui5-shellbar>
+
+<ui5-page show-header="false">
+    <div class="page-content">
+        <ui5-panel header-text="Welcome to UI5 Web Components" expandable="true" expanded="true">
+            <ui5-list separators="All">
+                <ui5-li icon="sap-icon://home">
+                    This template integrates UI5 Web Components with .NET MVC
+                </ui5-li>
+                <ui5-li icon="sap-icon://settings">
+                    Uses Razor views to define your UI
+                </ui5-li>
+                <ui5-li icon="sap-icon://globe">
+                    Webpack bundles your JavaScript
+                </ui5-li>
+                <ui5-li icon="sap-icon://action-settings">
+                    Supports i18n and data binding
+                </ui5-li>
+            </ui5-list>
+        </ui5-panel>
+
+        <ui5-title level="H2" class="margin-top">Getting Started</ui5-title>
+        
+        <ui5-form>
+            <ui5-form-group header-text="Sample Form">
+                <ui5-label for="username">Username:</ui5-label>
+                <ui5-input id="username" placeholder="Enter username"></ui5-input>
+
+                <ui5-label for="email">Email:</ui5-label>
+                <ui5-input id="email" type="Email" placeholder="Enter email"></ui5-input>
+
+                <ui5-label for="message">Message:</ui5-label>
+                <ui5-text-area id="message" placeholder="Enter message" rows="5"></ui5-text-area>
+
+                <div class="form-buttons">
+                    <ui5-button design="Emphasized" onclick="submitForm()">Submit</ui5-button>
+                    <ui5-button design="Default" onclick="resetForm()">Reset</ui5-button>
+                </div>
+            </ui5-form-group>
+        </ui5-form>
+    </div>
+</ui5-page>
+
+<style>
+    .page-content {
+        padding: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .margin-top {
+        margin-top: 2rem;
+    }
+
+    ui5-panel {
+        width: 100%;
+        margin-bottom: 2rem;
+    }
+
+    ui5-form {
+        margin-top: 2rem;
+    }
+
+    .form-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    ui5-button {
+        width: auto;
+    }
+</style>
+
+<script>
+    function submitForm() {
+        const username = document.getElementById('username').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+
+        if (!username || !email) {
+            UI5ToastShow('Please fill all required fields');
+            return;
+        }
+
+        // Send to server
+        fetch('/Home/SubmitForm', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ username, email, message })
+        })
+        .then(response => response.json())
+        .then(data => {
+            UI5ToastShow('Form submitted successfully!');
+            resetForm();
+        })
+        .catch(error => {
+            UI5ToastShow('Error submitting form: ' + error.message);
+        });
+    }
+
+    function resetForm() {
+        document.getElementById('username').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('message').value = '';
+    }
+
+    function UI5ToastShow(message) {
+        const toast = document.createElement('ui5-toast');
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        toast.show();
+        setTimeout(() => toast.remove(), 3000);
+    }
+</script>
