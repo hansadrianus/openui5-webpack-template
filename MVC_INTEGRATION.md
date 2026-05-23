@@ -43,7 +43,7 @@ This template provides a complete setup for using UI5 Web Components in a .NET M
 
 ```bash
 # Required
-- .NET 8.0 SDK (or later)
+- .NET 10 SDK
 - Node.js 16+ with npm
 
 # Verify installation
@@ -410,7 +410,7 @@ npm run dev
 dotnet publish -c Release
 
 # Webpack automatically runs during build
-# Output files in: bin/Release/net8.0/publish/
+# Output files in: bin/Release/net10.0/publish/
 ```
 
 ### Deploy to IIS
@@ -426,7 +426,7 @@ dotnet publish -c Release
 3. **Create IIS application:**
    - Create new application in IIS
    - Point to published directory
-   - Set application pool to .NET 8.0
+   - Set application pool to .NET 10
 
 ### Deploy to Azure App Service
 
@@ -434,7 +434,7 @@ dotnet publish -c Release
 # Create app service
 az appservice plan create --name myplan --resource-group mygroup --sku B1
 
-az webapp create --name myapp --resource-group mygroup --plan myplan --runtime "dotnet|8.0"
+az webapp create --name myapp --resource-group mygroup --plan myplan --runtime "dotnet|10.0"
 
 # Deploy
 dotnet publish -c Release -o ./publish

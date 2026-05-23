@@ -1,103 +1,108 @@
 # Installing from NuGet
 
-Easy installation of the OpenUI5 Webpack Template via NuGet Package Manager.
+Easy installation of the UI5 Web Components Webpack Template via NuGet `dotnet new` command.
 
 ## Quick Install
 
-### Visual Studio (NuGet Package Manager UI)
+### .NET CLI (Recommended)
 
-1. **Open NuGet Package Manager**
-   - Tools → NuGet Package Manager → Manage NuGet Packages for Solution
+```powershell
+dotnet new install UI5.WebComponents.WebpackTemplate
+```
 
-2. **Search for Package**
-   - Search: `OpenUI5.WebpackTemplate`
-   - Select the package from the list
+### Create New Project from Template
 
-3. **Click Install**
-   - Choose target location
-   - Accept and wait for installation
+```powershell
+dotnet new openui5-webpack -n MyCompany.MyApp --appId mycompany.myapp --title "My App Title"
+cd MyCompany.MyApp
+npm install
+npm start
+```
 
 ### Package Manager Console
 
 ```powershell
-Install-Package OpenUI5.WebpackTemplate
+Install-Package UI5.WebComponents.WebpackTemplate
 ```
-
-### .NET CLI
-
-```bash
-dotnet add package OpenUI5.WebpackTemplate
-```
-
-### Manual Download (Alternative)
-
-1. Download from: https://www.nuget.org/packages/OpenUI5.WebpackTemplate
-2. Extract to your project directory
-3. Run setup:
-   ```bash
-   npm install
-   npm start
-   ```
 
 ## After Installation
 
-### 1. Verify Installation
-
-Check that these files exist:
-
-```
-src/
-├── index.html
-├── index.js
-└── webapp/
-    ├── Component.js
-    ├── manifest.json
-    ├── controller/
-    ├── view/
-    └── i18n/
-```
-
-### 2. Install Dependencies
+### 1. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Start Development
+### 2. Start Development
 
+For **frontend-only** development (Webpack dev server):
 ```bash
 npm start
 ```
 
-Access at: `http://localhost:8080`
+For **full-stack development** (ASP.NET Core backend + UI):
+```bash
+dotnet run
+```
+Then open `http://localhost:5000`
+
+### 3. Verify Installation
+
+Check that these files exist:
+
+```
+Controllers/
+├── HomeController.cs
+└── AccountController.cs         # Authentication
+Views/
+├── Shared/_Layout.cshtml
+├── Home/Index.cshtml
+└── Account/                     # Authentication views
+    ├── Login.cshtml
+    ├── Register.cshtml
+    ├── Profile.cshtml
+    └── ...
+Data/
+└── ApplicationDbContext.cs       # Database context with Identity
+Models/
+└── AccountViewModels.cs
+src/
+├── index.html
+├── index.js
+├── app/
+├── i18n/
+└── ui5/
+wwwroot/
+├── css/app.css
+└── js/main.js
+Program.cs                      # ASP.NET Core configuration with Identity
+appsettings.json                # Database connection & configuration
+```
 
 ## What You Get
 
-- **Webpack 5** dev server with hot reload
-- **OpenUI5 libraries** (Controls, Fiori, MDC, Suite, Integration Cards)
-- **Sample app structure** (Component, View, Controller)
-- **OData v4 support** for backend services
-- **Internationalization** setup (i18n)
-- **Production builds** with optimization
-- **Source maps** for debugging
+**Frontend**:
+- **Webpack 5** dev server with hot reload on port 8080
+- **UI5 Web Components** (v1.x) from SAP UI5 libraries
+- **Declarative data binding** (text, properties, repeating arrays)
+- **Internationalization** (i18n) support with multiple locales
+- **Production builds** with optimization and source maps
 
-## Next Steps
+**Backend** (ASP.NET Core MVC):
+- **ASP.NET Core 10** MVC framework
+- **Razor Views** with UI5 Web Components
+- **Entity Framework Core** with SQLite database
+- **ASP.NET Core Identity** for authentication & authorization
+- **Authentication scaffolding**: Login, Register, Profile management
+- **Role-based access control** (Admin, User, Moderator roles)
+- **Secure password policies** and account lockout
+- **Sample API endpoints** in HomeController
 
-1. **Quick Start**: See [GETTING_STARTED.md](GETTING_STARTED.md)
-2. **Customize UI**: See [CUSTOMIZATION_GUIDE.md](CUSTOMIZATION_GUIDE.md)
-3. **Add Languages**: See [INTERNATIONALIZATION.md](INTERNATIONALIZATION.md)
-4. **Configuration**: See [CONFIGURATION.md](CONFIGURATION.md)
+## Getting Help
 
-## Troubleshooting
-
-### Package Installation Fails
-
-**Solution**: Check NuGet sources
-```powershell
-nuget sources list
-```
-
-Ensure `nuget.org` is in the list.
+1. **For MVC + Authentication**: See [MVC_INTEGRATION.md](MVC_INTEGRATION.md)
+2. **For Frontend-only development**: See [README.md](README.md)
+3. **NuGet issues**: https://www.nuget.org/packages/UI5.WebComponents.WebpackTemplate
 
 ### Can't Find Package
 
