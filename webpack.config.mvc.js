@@ -3,7 +3,7 @@ const createConfig = require("./webpack.config");
 
 module.exports = (env, argv) => {
   const config = createConfig(env, { ...argv, mode: "production" });
-  const outputPath = process.env.NET_OUTPUT_PATH || "./dist";
+  const outputPath = process.env.NET_OUTPUT_PATH || "./wwwroot";
 
   return {
     ...config,

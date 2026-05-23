@@ -10,9 +10,10 @@
   "identity": "UI5.WebComponents.WebpackTemplate",
   "name": "UI5 Web Components Webpack Template",
   "shortName": "openui5-webpack",
+  "sourceName": "UI5WebComponentsApp",
   "preferNameDirectory": true,
   "tags": {
-    "language": "JavaScript",
+    "language": "C#",
     "type": "project"
   },
   "symbols": {
@@ -42,6 +43,7 @@
         ".vscode/**",
         "node_modules/**",
         "dist/**",
+        "wwwroot/**",
         "nupkg/**",
         "test-template-output/**",
         "bin/**",
@@ -49,7 +51,6 @@
         "*.nuspec",
         "publish.ps1",
         ".nugetignore",
-        "package-lock.json",
         "*.nupkg",
         "*.snupkg"
       ]

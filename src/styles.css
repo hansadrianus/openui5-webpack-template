@@ -1,4 +1,4 @@
-/* UI5 Web Components App Styles */
+/* Global App Styles */
 
 :root {
     --app-primary-color: #0a6ed1;
@@ -7,16 +7,47 @@
     --app-border-color: #e0e0e0;
 }
 
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: var(--app-secondary-color);
-    color: var(--app-text-color);
+* {
+    box-sizing: border-box;
 }
 
-#app {
-    min-height: 100vh;
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--sapBackgroundColor, var(--app-secondary-color));
+    color: var(--sapTextColor, var(--app-text-color));
+    font-family: "72", "72full", Arial, Helvetica, sans-serif;
+}
+
+/* App Shell */
+.app-shell {
+    width: min(1120px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 1.5rem 0 2rem;
+}
+
+.page-header {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.page-header p {
+    margin: 0;
+    color: var(--sapContent_LabelColor, var(--app-text-color));
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+.card-content {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
 }
 
 /* UI5 Component Styling */
@@ -83,24 +114,6 @@ ui5-button {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1rem;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    ui5-page {
-        padding: 1rem;
-    }
-
-    ui5-input,
-    ui5-text-area,
-    ui5-select,
-    ui5-combobox {
-        width: 100%;
-    }
-
-    .grid {
-        grid-template-columns: 1fr;
-    }
 }
 
 /* Loading State */
@@ -199,7 +212,20 @@ ui5-form-group {
     display: inline-block;
 }
 
-.block {
-    display: block;
-    width: 100%;
+/* Responsive Design */
+@media (max-width: 768px) {
+    ui5-page {
+        padding: 1rem;
+    }
+
+    ui5-input,
+    ui5-text-area,
+    ui5-select,
+    ui5-combobox {
+        width: 100%;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
 }

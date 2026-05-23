@@ -4,22 +4,17 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <SpaRoot>src\</SpaRoot>
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Entity Framework Core -->
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.0" />
-    
-    <!-- ASP.NET Core Identity -->
-    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.0" />
+    <Content Remove="src\**" />
+    <None Include="src\**" Exclude="src\node_modules\**" />
   </ItemGroup>
 
-  <!-- Post-build event to run Webpack -->
-  <Target Name="RunWebpack" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
-    <Exec Command="npx webpack --config webpack.config.mvc.js --mode production" />
+  <Target Name="BuildClientApp" BeforeTargets="Publish" Condition="'$(SkipClientBuild)' != 'true'">
+    <Exec Command="npm install" />
+    <Exec Command="npm run build" />
   </Target>
 
 </Project>

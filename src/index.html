@@ -5,50 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a6ed1">
   <title>UI5 Web Components Template</title>
-  <style>
-    body {
-      margin: 0;
-      background: var(--sapBackgroundColor);
-      color: var(--sapTextColor);
-      font-family: "72", "72full", Arial, Helvetica, sans-serif;
-    }
-
-    .app-shell {
-      width: min(1120px, calc(100% - 2rem));
-      margin: 0 auto;
-      padding: 1.5rem 0 2rem;
-    }
-
-    .page-header {
-      display: grid;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .page-header p {
-      margin: 0;
-      color: var(--sapContent_LabelColor);
-    }
-
-    .content-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-      gap: 1rem;
-      align-items: start;
-    }
-
-    .card-content {
-      display: grid;
-      gap: 0.75rem;
-      padding: 1rem;
-    }
-  </style>
 </head>
 <body>
   <ui5-shellbar data-i18n-prop="primaryTitle:appTitle;secondaryTitle:appSubtitle">
   </ui5-shellbar>
 
-  <main class="app-shell" data-app-root data-app-id="myapp" data-api="./sample-response.json">
+  <main class="app-shell" data-app-root data-app-id="myapp" data-api="/api/view">
     <ui5-message-strip data-app-error design="Negative" hidden>
     </ui5-message-strip>
 

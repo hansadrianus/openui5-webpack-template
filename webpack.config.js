@@ -1,6 +1,7 @@
 const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
+const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
 const apiProxyTarget = process.env.API_PROXY_TARGET;
 
@@ -11,7 +12,7 @@ module.exports = (_env, argv) => {
     entry: "./src/index.js",
 
     output: {
-      path: path.resolve(__dirname, "dist"),
+      path: path.resolve(__dirname, process.env.SPA_OUTPUT_PATH || "wwwroot"),
       filename: isProduction ? "assets/[name].[contenthash:8].js" : "assets/[name].js",
       clean: true,
       publicPath: "auto"
@@ -27,6 +28,10 @@ module.exports = (_env, argv) => {
         {
           test: /\.properties$/i,
           type: "asset/source"
+        },
+        {
+          test: /\.css$/i,
+          use: [MiniCssExtractPlugin.loader, "css-loader"]
         }
       ]
     },
@@ -34,7 +39,7 @@ module.exports = (_env, argv) => {
     plugins: [
       new HtmlWebpackPlugin({
         template: "./src/index.html",
-        inject: false,
+        inject: "body",
         minify: isProduction
           ? {
               collapseWhitespace: true,
@@ -48,6 +53,10 @@ module.exports = (_env, argv) => {
             }
           : false,
         templateParameters: {}
+      }),
+
+      new MiniCssExtractPlugin({
+        filename: isProduction ? "assets/[name].[contenthash:8].css" : "assets/[name].css"
       }),
 
       new CopyWebpackPlugin({

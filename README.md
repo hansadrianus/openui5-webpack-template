@@ -1,66 +1,108 @@
-# UI5 Web Components Webpack Template
+# UI5 Web Components .NET API SPA Template
 
-Production-ready full-stack starter template for developers who want to build modern web applications with UI5 Web Components (`<ui5-button>`, `<ui5-input>`, `<ui5-shellbar>`, `<ui5-card>`), and optionally use ASP.NET Core MVC with built-in authentication and authorization.
+Production-ready starter template for a full-stack application with:
 
-## Features
+- ASP.NET Core minimal API
+- UI5 Web Components SPA
+- Webpack 5 production build
+- HTML-like UI5 tags such as `<ui5-shellbar>`, `<ui5-input>`, `<ui5-card>`, and `<ui5-list>`
+- Declarative API and i18n binding
 
-**Frontend** (Webpack 5):
-- UI5 Web Components with 200+ ready-to-use components
-- Declarative HTML binding for data and i18n
-- Hot module reloading for fast development
-- Production-optimized builds with source maps
-- Multi-language support (i18n)
-
-**Backend** (Optional - ASP.NET Core MVC):
-- ASP.NET Core 10 MVC framework
-- Razor views with UI5 components
-- Built-in authentication & authorization with Identity framework
-- Login/Register/Profile scaffolding with UI5 styling
-- Role-based access control (Admin, User, Moderator)
-- SQLite database (configurable for SQL Server, PostgreSQL, etc.)
-- Secure password policies and account lockout
-
-## Install the Template
+## Install
 
 ```powershell
 dotnet new install UI5.WebComponents.WebpackTemplate
-dotnet new openui5-webpack -n MyCompany.Sales.Ui5 --appId mycompany.sales --title "Sales Portal"
-cd MyCompany.Sales.Ui5
+dotnet new openui5-webpack -n SalesPortal --appId sales.portal --title "Sales Portal"
+cd SalesPortal
 npm install
+```
+
+## Run Locally
+
+Run the .NET API:
+
+```powershell
+dotnet run
+```
+
+Run the UI5 SPA dev server in another terminal:
+
+```powershell
+$env:API_PROXY_TARGET = "https://localhost:7001"
 npm start
+```
+
+The SPA uses `/api/view`; Webpack proxies `/api` to the .NET API during frontend development.
+
+## Build for Production
+
+```powershell
+npm run build
+dotnet run
+```
+
+Webpack writes the SPA to `wwwroot/`. ASP.NET Core serves `index.html`, static assets, and falls back to the SPA for client routes.
+
+Publishing also builds the frontend unless `SkipClientBuild=true` is set:
+
+```powershell
+dotnet publish -c Release
 ```
 
 ## Commands
 
 | Command | Purpose |
 | --- | --- |
-| `npm start` | Start the Webpack dev server on port 8080 |
-| `npm run dev` | Start the dev server |
-| `npm run build` | Create a production build in `dist/` |
-| `npm run build:mvc` | Build into an ASP.NET Core `wwwroot` folder |
-| `npm run clean` | Remove generated build output |
+| `npm start` | Run the UI5 SPA dev server |
+| `npm run build` | Build the SPA into `wwwroot/` |
+| `npm run clean` | Remove `wwwroot/` and `dist/` |
+| `npm run api` | Run the ASP.NET Core API |
+| `dotnet run` | Run the API and serve the built SPA |
+| `dotnet publish -c Release` | Publish API + SPA |
 
 ## Project Structure
 
 ```text
+Program.cs                  ASP.NET Core minimal API + SPA fallback
+UI5WebComponentsApp.csproj  .NET web project
 src/
-  index.html                 HTML view using UI5 Web Components
-  index.js                   App entry point
+  index.html                UI5 Web Components SPA markup
+  index.js                  SPA entry point
+  styles.css                SPA styles
   app/
-    api.js                   Fetch JSON API data
-    binding.js               Dynamic data/i18n binding
-    i18n.js                  Properties-file loader
-    path.js                  Dot-path resolver
-    start.js                 App startup
+    api.js                  Fetch JSON API data
+    binding.js              Dynamic data/i18n binding
+    i18n.js                 Properties-file loader
+    path.js                 Dot-path resolver
+    start.js                App startup
   i18n/
-    i18n.properties          Default translations
+    i18n.properties         Default translations
   public/
-    sample-response.json     Local demo API response
+    sample-response.json    Optional static sample data
   ui5/
-    register-all.js          Registers UI5 Web Components once
+    register-all.js         Registers UI5 Web Components once
 ```
 
-## Write Views with UI5 HTML Tags
+## API Shape
+
+The template exposes `/api/view`:
+
+```json
+{
+  "status": 200,
+  "messages": [],
+  "data": {
+    "title": "Hello World",
+    "textField": "Initial text from .NET API",
+    "products": [
+      { "name": "Laptop", "price": 1200 },
+      { "name": "Mouse", "price": 25 }
+    ]
+  }
+}
+```
+
+## Write UI with UI5 HTML Tags
 
 Edit `src/index.html`:
 
@@ -75,182 +117,55 @@ Edit `src/index.html`:
     data-bind-prop="value:data.textField"
     data-i18n-prop="placeholder:textPlaceholder">
   </ui5-input>
+
+  <ui5-list data-repeat="data.products">
+    <template>
+      <ui5-li data-bind-prop="text:name;additionalText:price"></ui5-li>
+    </template>
+  </ui5-list>
 </main>
 ```
 
-The developer writes UI5 custom elements. The template handles component registration, API loading, and binding.
+## Binding Attributes
 
-## Dynamic API Binding
+| Attribute | Purpose |
+| --- | --- |
+| `data-api="/api/view"` | API endpoint for this view |
+| `data-bind-text="data.title"` | Bind text content from API data |
+| `data-bind-prop="value:data.textField"` | Bind a UI5 element property |
+| `data-bind-prop="text:name;additionalText:price"` | Bind multiple properties |
+| `data-repeat="data.products"` | Repeat a `<template>` for each array item |
+| `data-i18n-text="appTitle"` | Bind translated text |
+| `data-i18n-prop="placeholder:textPlaceholder"` | Bind translated properties |
 
-This response shape is supported:
-
-```json
-{
-  "status": 200,
-  "messages": [],
-  "data": {
-    "title": "Hello World",
-    "textField": "Initial text",
-    "products": [
-      { "name": "Laptop", "price": 1200 },
-      { "name": "Mouse", "price": 25 }
-    ]
-  }
-}
-```
-
-Bind text content:
-
-```html
-<ui5-title data-bind-text="data.title"></ui5-title>
-```
-
-Bind element properties:
-
-```html
-<ui5-input data-bind-prop="value:data.textField"></ui5-input>
-```
-
-Bind multiple properties:
-
-```html
-<ui5-li data-bind-prop="text:name;additionalText:price"></ui5-li>
-```
-
-Repeat arrays:
-
-```html
-<ui5-list data-repeat="data.products">
-  <template>
-    <ui5-li data-bind-prop="text:name;additionalText:price"></ui5-li>
-  </template>
-</ui5-list>
-```
-
-The binder supports dot paths and array indexes, for example:
-
-```html
-<span data-bind-text="data.0.products.0.name"></span>
-```
+Paths support dot notation and array indexes.
 
 ## Component Registration
 
-All components from these UI5 Web Components packages are registered once in `src/ui5/register-all.js`:
-
-```js
-import "@ui5/webcomponents/dist/Assets.js";
-import "@ui5/webcomponents-fiori/dist/Assets.js";
-import "@ui5/webcomponents-icons/dist/AllIcons.js";
-```
-
-The template also imports every root component module from:
+All root components from these packages are registered once in `src/ui5/register-all.js`:
 
 ```text
-@ui5/webcomponents/dist
-@ui5/webcomponents-fiori/dist
+@ui5/webcomponents
+@ui5/webcomponents-fiori
+@ui5/webcomponents-icons
 ```
 
-That makes tags like `<ui5-button>`, `<ui5-input>`, `<ui5-shellbar>`, and `<ui5-card>` ready to use without per-view imports.
+That makes common tags ready to use without per-view imports. For smaller production bundles, replace the register-all file with explicit imports for only the components your app uses.
 
-For smaller production bundles, replace `register-all.js` with explicit imports for only the components your app uses.
+## Styling
 
-## Internationalization
+Styles live in `src/styles.css` and are imported by `src/index.js`. The production build extracts CSS to a separate file under `wwwroot/assets/`.
 
-Put text in `src/i18n/i18n.properties`:
+## Template Publishing
 
-```properties
-appTitle=Sales Portal
-textPlaceholder=Enter text
-```
-
-Bind translated text:
-
-```html
-<ui5-title data-i18n-text="appTitle"></ui5-title>
-```
-
-Bind translated properties:
-
-```html
-<ui5-input data-i18n-prop="placeholder:textPlaceholder"></ui5-input>
-```
-
-Add locale-specific files:
-
-```text
-src/i18n/i18n_de.properties
-src/i18n/i18n_fr.properties
-src/i18n/i18n_th.properties
-```
-
-## Full-Stack Development with ASP.NET Core
-
-Run backend and frontend separately:
+For template authors:
 
 ```powershell
-cd MyApi
-dotnet run
+.\publish.ps1 -Version 1.1.0
 ```
+
+Publish to NuGet:
 
 ```powershell
-cd MyCompany.Sales.Ui5
-$env:API_PROXY_TARGET = "https://localhost:7001"
-npm start
+.\publish.ps1 -Version 1.1.0 -ApiKey <your-key> -Publish
 ```
-
-The dev server proxies `/api` to `API_PROXY_TARGET`, so this works from the UI:
-
-```html
-<main data-app-root data-api="/api/view">
-```
-
-For production:
-
-```powershell
-$env:NET_OUTPUT_PATH = "..\MyApi\wwwroot\ui5"
-npm run build:mvc
-```
-
-ASP.NET Core:
-
-```csharp
-app.UseStaticFiles();
-app.MapFallbackToFile("/ui5/{*path:nonfile}", "ui5/index.html");
-```
-
-## Production Notes
-
-- All UI5 Web Components are registered for developer convenience.
-- Registering every component increases bundle size; trim `src/ui5/register-all.js` when the app stabilizes.
-- Keep API URLs relative, such as `/api/view`, for reverse proxy and ASP.NET Core hosting.
-- Keep translatable text in `src/i18n/*.properties`.
-- `src/public/*` is copied to the build output.
-
-## Authentication & Backend Integration
-
-This template includes optional backend support with authentication scaffolding:
-
-**Using ASP.NET Core MVC Backend**:
-1. Run with: `dotnet run` (frontend + backend together)
-2. Visit: `http://localhost:5000` with default HTTPS redirect
-3. Login/Register pages automatically included
-4. Profile management with tabbed interface
-5. Role-based authorization for controllers
-
-**Frontend-Only Development**:
-1. Run with: `npm start` (Webpack dev server only)
-2. Access: `http://localhost:8080`
-3. Proxy backend API with `API_PROXY_TARGET` environment variable
-
-For detailed setup and authentication configuration, see [MVC_INTEGRATION.md](MVC_INTEGRATION.md).
-
-## References
-
-- **This Template**: [MVC_INTEGRATION.md](MVC_INTEGRATION.md) | [INSTALL_FROM_NUGET.md](INSTALL_FROM_NUGET.md)
-- **UI5 Web Components**: https://sap.github.io/ui5-webcomponents/ 
-- **UI5 Components Gallery**: https://ui5.github.io/webcomponents/
-- **ASP.NET Core**: https://learn.microsoft.com/en-us/aspnet/core/
-- **ASP.NET Core Identity**: https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity
-- **Razor Views**: https://learn.microsoft.com/en-us/aspnet/core/mvc/views/razor
-- **Webpack**: https://webpack.js.org/
-- **MDN Web Docs**: https://developer.mozilla.org/en-US/docs/Web/JavaScript
